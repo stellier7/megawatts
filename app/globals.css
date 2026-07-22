@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 /* Custom CSS variables for theming */
 :root {
@@ -9,33 +7,32 @@
 }
 
 /* Base styles */
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-  
-  body {
-    @apply font-body text-mw-charcoal antialiased;
-  }
-  
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-display;
-  }
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-inter);
+  color: #16151A;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-space-grotesk);
 }
 
 /* Utility classes for glow effects */
-@layer utilities {
-  .glow-orange {
-    box-shadow: 0 0 40px rgba(255, 90, 31, 0.2);
-  }
-  
-  .glow-orange-strong {
-    box-shadow: 0 0 60px rgba(255, 90, 31, 0.3);
-  }
-  
-  .text-glow-orange {
-    text-shadow: 0 0 20px rgba(255, 90, 31, 0.4);
-  }
+.glow-orange {
+  box-shadow: 0 0 40px rgba(255, 90, 31, 0.2);
+}
+
+.glow-orange-strong {
+  box-shadow: 0 0 60px rgba(255, 90, 31, 0.3);
+}
+
+.text-glow-orange {
+  text-shadow: 0 0 20px rgba(255, 90, 31, 0.4);
 }
 
 /* Reduced motion preferences */
