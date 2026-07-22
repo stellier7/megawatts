@@ -1,0 +1,101 @@
+import React from 'react'
+
+export default function WhyMegaWatts() {
+  const reasons = [
+    {
+      icon: (
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+      ),
+      title: 'Calidad Garantizada',
+      description: 'Productos certificados con garantía extendida y respaldo de fabricantes líderes.',
+    },
+    {
+      icon: (
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+      ),
+      title: 'Amplio Inventario',
+      description: 'Stock permanente de productos LED para entrega inmediata en todo Honduras.',
+    },
+    {
+      icon: (
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+      ),
+      title: 'Asesoría Técnica',
+      description: 'Equipo especializado para ayudarte a elegir la mejor solución de iluminación.',
+    },
+    {
+      icon: (
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+      ),
+      title: 'Eficiencia Energética',
+      description: 'Reduce tu consumo eléctrico hasta 85% con tecnología LED de última generación.',
+    },
+    {
+      icon: (
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+      ),
+      title: 'Soporte B2B',
+      description: 'Programas especiales para arquitectos, constructores y distribuidores.',
+    },
+    {
+      icon: (
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+      ),
+      title: 'Entrega Confiable',
+      description: 'Logística eficiente con cobertura en San Pedro Sula, Tegucigalpa y más.',
+    },
+  ]
+  
+  return (
+    <section className="bg-mw-white py-20 md:py-32">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
+          <p className="text-eyebrow text-mw-orange uppercase mb-4 tracking-wider font-display">
+            Ventajas
+          </p>
+          
+          <h2 className="text-section md:text-section-lg text-mw-charcoal mb-6">
+            ¿Por qué elegir MegaWatts?
+          </h2>
+          
+          <p className="text-body-lg text-mw-charcoal/70 leading-relaxed">
+            Somos más que un proveedor de iluminación. Somos tu socio estratégico 
+            para proyectos de iluminación profesional.
+          </p>
+        </div>
+        
+        {/* Reasons Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {reasons.map((reason, index) => (
+            <div key={index} className="flex gap-4">
+              {/* Icon */}
+              <div className="flex-shrink-0">
+                <div className="w-12 h-12 rounded-full bg-mw-orange/10 flex items-center justify-center">
+                  <svg
+                    className="w-6 h-6 text-mw-orange"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    {reason.icon}
+                  </svg>
+                </div>
+              </div>
+              
+              {/* Content */}
+              <div>
+                <h3 className="font-display font-semibold text-lg text-mw-charcoal mb-2">
+                  {reason.title}
+                </h3>
+                <p className="text-sm text-mw-charcoal/70 leading-relaxed">
+                  {reason.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
