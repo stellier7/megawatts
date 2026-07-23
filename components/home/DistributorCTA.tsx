@@ -32,21 +32,13 @@ export default function DistributorCTA() {
   
   return (
     <section id="distribuidor" className="relative py-32 md:py-48 overflow-hidden">
-      {/* Gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-mw-black via-mw-charcoal to-mw-black" />
+      {/* Strong orange gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-mw-orange/30 via-mw-ember/20 to-mw-orange/30" />
+      <div className="absolute inset-0 bg-mw-black/60" />
       
-      {/* Animated pattern overlay */}
-      <div 
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `radial-gradient(circle at 2px 2px, rgb(255, 90, 31) 1px, transparent 0)`,
-          backgroundSize: '48px 48px',
-        }}
-      />
-      
-      {/* Orange glow orbs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-mw-orange/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-mw-ember/10 rounded-full blur-3xl" />
+      {/* Large orange glow orbs */}
+      <div className="absolute top-1/3 left-1/3 w-[700px] h-[700px] bg-mw-orange/30 rounded-full blur-3xl" />
+      <div className="absolute bottom-1/3 right-1/3 w-[700px] h-[700px] bg-mw-ember/30 rounded-full blur-3xl" />
       
       <div className="container mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
         <div className="max-w-5xl mx-auto">
@@ -78,11 +70,11 @@ export default function DistributorCTA() {
             {benefits.map((benefit, index) => (
               <ScrollReveal key={index} delay={index * 100}>
                 <div className="group relative">
-                  {/* Card with glass effect */}
-                  <div className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 transition-all duration-500 hover:bg-white/[0.07] hover:border-mw-orange/30 hover:shadow-glow-orange">
+                  {/* Orange gradient card */}
+                  <div className="relative bg-gradient-to-br from-mw-orange to-mw-ember rounded-3xl p-8 transition-all duration-500 hover:scale-105 hover:shadow-glow-orange-lg">
                     {/* Icon */}
-                    <div className="w-16 h-16 bg-mw-orange/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-mw-orange/20 transition-all duration-300">
-                      <svg className="w-8 h-8 text-mw-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-white/30 transition-all duration-300">
+                      <svg className="w-8 h-8 text-mw-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         {benefit.icon}
                       </svg>
                     </div>
@@ -91,12 +83,9 @@ export default function DistributorCTA() {
                     <h3 className="font-display font-semibold text-xl text-mw-white mb-3">
                       {benefit.title}
                     </h3>
-                    <p className="text-sm text-mw-stone/70 leading-relaxed">
+                    <p className="text-sm text-mw-white/80 leading-relaxed">
                       {benefit.description}
                     </p>
-                    
-                    {/* Hover gradient */}
-                    <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-mw-orange/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                   </div>
                 </div>
               </ScrollReveal>
@@ -111,7 +100,7 @@ export default function DistributorCTA() {
                 size="lg"
                 href={getWhatsAppUrl(distributorMessage)}
                 asLink
-                className="group"
+                className="group bg-mw-white text-mw-orange hover:bg-mw-white hover:text-mw-ember shadow-glow-orange-lg hover:scale-110"
               >
                 <span>Solicitar información</span>
                 <svg 

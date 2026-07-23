@@ -36,51 +36,46 @@ export default function WhyMegaWatts() {
   ]
   
   return (
-    <section className="bg-white py-32 md:py-48 relative overflow-hidden">
-      {/* Decorative background elements */}
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-mw-orange/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-mw-orange/5 rounded-full blur-3xl" />
+    <section className="bg-gradient-to-b from-mw-black via-mw-charcoal to-mw-black py-32 md:py-48 relative overflow-hidden">
+      {/* Multiple orange decorative orbs */}
+      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-mw-orange/20 rounded-full blur-3xl" />
+      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-mw-ember/20 rounded-full blur-3xl" />
+      <div className="absolute top-1/2 left-1/2 w-[400px] h-[400px] bg-mw-orange/15 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
       
       <div className="container mx-auto px-6 sm:px-8 lg:px-12 relative">
         {/* Section Header */}
         <div className="max-w-4xl mx-auto text-center mb-20">
           <ScrollReveal>
             <p className="text-eyebrow text-mw-orange uppercase mb-4 tracking-[0.2em] flex items-center justify-center gap-3">
-              <span className="w-8 h-[1px] bg-mw-orange"></span>
+              <span className="w-12 h-[2px] bg-mw-orange"></span>
               Ventajas
-              <span className="w-8 h-[1px] bg-mw-orange"></span>
+              <span className="w-12 h-[2px] bg-mw-orange"></span>
             </p>
           </ScrollReveal>
           
           <ScrollReveal delay={100}>
-            <h2 className="text-section lg:text-section-lg text-mw-charcoal mb-6 leading-tight">
+            <h2 className="text-section lg:text-section-lg text-mw-white mb-6 leading-tight">
               ¿Por qué elegir MegaWatts?
             </h2>
           </ScrollReveal>
-          
-          <ScrollReveal delay={200}>
-            <p className="text-body-lg text-mw-charcoal/60 leading-relaxed max-w-2xl mx-auto">
-              Somos más que un proveedor de iluminación. Somos tu socio estratégico 
-              para proyectos de iluminación profesional.
-            </p>
-          </ScrollReveal>
         </div>
         
-        {/* Reasons Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        {/* Reasons Grid - More visual cards */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
           {reasons.map((reason, index) => (
             <ScrollReveal key={index} delay={index * 50}>
-              <div className="group relative">
-                {/* Card */}
-                <div className="h-full p-8 rounded-3xl bg-gradient-to-br from-mw-charcoal/[0.02] to-mw-orange/[0.03] border border-mw-charcoal/5 transition-all duration-500 hover:shadow-premium hover:border-mw-orange/20 hover:-translate-y-2">
+              <div className="group relative h-full">
+                {/* Orange gradient card */}
+                <div className="h-full p-8 rounded-3xl bg-gradient-to-br from-mw-orange/15 to-mw-ember/10 border-2 border-mw-orange/30 transition-all duration-500 hover:shadow-glow-orange-lg hover:border-mw-orange hover:-translate-y-2 hover:from-mw-orange/25 hover:to-mw-ember/20">
                   {/* Icon */}
                   <div className="mb-6">
-                    <div className="w-14 h-14 rounded-2xl bg-mw-orange/10 flex items-center justify-center group-hover:bg-mw-orange/20 group-hover:scale-110 transition-all duration-300">
+                    <div className="w-16 h-16 rounded-2xl bg-mw-orange flex items-center justify-center group-hover:scale-110 group-hover:shadow-glow-orange transition-all duration-300">
                       <svg
-                        className="w-7 h-7 text-mw-orange"
+                        className="w-8 h-8 text-mw-white"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
+                        strokeWidth={1.5}
                       >
                         {reason.icon}
                       </svg>
@@ -88,15 +83,12 @@ export default function WhyMegaWatts() {
                   </div>
                   
                   {/* Content */}
-                  <h3 className="font-display font-semibold text-xl text-mw-charcoal mb-3 group-hover:text-mw-orange transition-colors duration-300">
+                  <h3 className="font-display font-semibold text-xl text-mw-white mb-3">
                     {reason.title}
                   </h3>
-                  <p className="text-sm text-mw-charcoal/60 leading-relaxed">
+                  <p className="text-sm text-mw-stone/80 leading-relaxed">
                     {reason.description}
                   </p>
-                  
-                  {/* Hover gradient overlay */}
-                  <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-mw-orange/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                 </div>
               </div>
             </ScrollReveal>

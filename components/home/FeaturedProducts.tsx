@@ -8,33 +8,29 @@ export default function FeaturedProducts() {
   const featuredProducts = getFeaturedProducts()
   
   return (
-    <section id="featured-products" className="bg-gradient-to-b from-gray-50 to-white py-32 md:py-48 relative overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-mw-orange/3 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-mw-orange/3 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+    <section id="featured-products" className="bg-gradient-to-b from-mw-black via-mw-charcoal to-mw-black py-32 md:py-48 relative overflow-hidden">
+      {/* Strong orange decorative elements */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-mw-orange/25 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-mw-ember/25 rounded-full blur-3xl" />
+      
+      {/* Orange gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-br from-mw-orange/10 via-transparent to-mw-ember/10" />
       
       <div className="container mx-auto px-6 sm:px-8 lg:px-12 relative">
         {/* Section Header */}
         <div className="max-w-4xl mx-auto text-center mb-20">
           <ScrollReveal>
             <p className="text-eyebrow text-mw-orange uppercase mb-4 tracking-[0.2em] flex items-center justify-center gap-3">
-              <span className="w-8 h-[1px] bg-mw-orange"></span>
+              <span className="w-12 h-[2px] bg-mw-orange"></span>
               Productos Destacados
-              <span className="w-8 h-[1px] bg-mw-orange"></span>
+              <span className="w-12 h-[2px] bg-mw-orange"></span>
             </p>
           </ScrollReveal>
           
           <ScrollReveal delay={100}>
-            <h2 className="text-section lg:text-section-lg text-mw-charcoal mb-6 leading-tight px-4">
-              Nuestras soluciones más populares
+            <h2 className="text-section lg:text-section-lg text-mw-white mb-6 leading-tight px-4">
+              Iluminación LED de alta calidad
             </h2>
-          </ScrollReveal>
-          
-          <ScrollReveal delay={200}>
-            <p className="text-body-lg text-mw-charcoal/60 leading-relaxed max-w-2xl mx-auto">
-              Explora nuestra selección de productos LED de alta calidad, diseñados para 
-              transformar cualquier espacio con eficiencia y estilo.
-            </p>
           </ScrollReveal>
         </div>
         
@@ -57,7 +53,7 @@ export default function FeaturedProducts() {
               size="lg"
               href="/productos"
               asLink
-              className="group"
+              className="group shadow-glow-orange-lg hover:scale-110"
             >
               <span>Ver todos los productos</span>
               <svg 

@@ -21,21 +21,24 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-mw-black">
-      {/* Animated gradient background */}
+      {/* Strong orange gradient background */}
       <div 
         className="absolute inset-0"
         style={{
-          background: `radial-gradient(circle at ${mousePosition.x * 100}% ${mousePosition.y * 100}%, rgba(255, 90, 31, 0.08) 0%, transparent 50%)`,
+          background: `radial-gradient(circle at ${mousePosition.x * 100}% ${mousePosition.y * 100}%, rgba(255, 90, 31, 0.25) 0%, rgba(196, 57, 11, 0.15) 40%, transparent 70%)`,
           transition: 'background 0.3s ease-out',
         }}
       />
       
+      {/* Orange overlay gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-mw-orange/20 via-transparent to-mw-ember/20" />
+      
       {/* Grid pattern overlay */}
       <div 
-        className="absolute inset-0 opacity-[0.02]"
+        className="absolute inset-0 opacity-[0.03]"
         style={{
-          backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-                           linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(rgba(255, 90, 31, 0.3) 1px, transparent 1px),
+                           linear-gradient(90deg, rgba(255, 90, 31, 0.3) 1px, transparent 1px)`,
           backgroundSize: '50px 50px',
         }}
       />
