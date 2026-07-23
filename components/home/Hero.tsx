@@ -1,57 +1,107 @@
 'use client'
 
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Button from '@/components/ui/Button'
-import GlowEffect from '@/components/ui/GlowEffect'
+import { motion } from 'framer-motion'
 
 export default function Hero() {
+  const [mousePosition, setMousePosition] = useState({ x: 0.5, y: 0.5 })
+  
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePosition({
+        x: e.clientX / window.innerWidth,
+        y: e.clientY / window.innerHeight,
+      })
+    }
+    
+    window.addEventListener('mousemove', handleMouseMove)
+    return () => window.removeEventListener('mousemove', handleMouseMove)
+  }, [])
+
   return (
-    <section className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
-      {/* Background Image - Placeholder */}
-      <div className="absolute inset-0 bg-mw-charcoal">
-        <div className="absolute inset-0 bg-gradient-to-b from-mw-charcoal/60 via-mw-charcoal/40 to-mw-charcoal/80" />
-        {/* Placeholder for hero image - will be replaced with actual photography */}
-        <div className="absolute inset-0 bg-gradient-to-br from-mw-charcoal via-mw-charcoal/90 to-mw-black opacity-90" />
-      </div>
-      
-      {/* Glow Effect Overlay */}
-      <GlowEffect
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-mw-black">
+      {/* Animated gradient background */}
+      <div 
         className="absolute inset-0"
-        intensity="medium"
-        enableCursorTracking={true}
-      >
-        <div className="h-full" />
-      </GlowEffect>
+        style={{
+          background: `radial-gradient(circle at ${mousePosition.x * 100}% ${mousePosition.y * 100}%, rgba(255, 90, 31, 0.08) 0%, transparent 50%)`,
+          transition: 'background 0.3s ease-out',
+        }}
+      />
+      
+      {/* Grid pattern overlay */}
+      <div 
+        className="absolute inset-0 opacity-[0.02]"
+        style={{
+          backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                           linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px)`,
+          backgroundSize: '50px 50px',
+        }}
+      />
       
       {/* Content */}
-      <div className="relative z-20 container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="max-w-4xl mx-auto">
+      <div className="relative z-10 container mx-auto px-6 sm:px-8 lg:px-12 pt-20 pb-32">
+        <div className="max-w-6xl mx-auto">
           {/* Eyebrow */}
-          <p className="text-eyebrow text-mw-stone uppercase mb-6 tracking-wider">
-            Soluciones Profesionales
-          </p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <p className="text-eyebrow text-mw-orange uppercase mb-6 tracking-[0.2em] flex items-center gap-3">
+              <span className="w-8 h-[1px] bg-mw-orange"></span>
+              Soluciones Profesionales
+            </p>
+          </motion.div>
           
-          {/* Main Headline */}
-          <h1 className="text-hero md:text-hero-lg text-mw-white mb-6 leading-tight">
-            Iluminación que transforma espacios
-          </h1>
+          {/* Main Headline - Staggered animation */}
+          <div className="mb-8 overflow-hidden">
+            <motion.h1
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="text-hero md:text-hero-lg text-mw-white leading-[1.05] tracking-tighter"
+            >
+              Iluminación que
+              <br />
+              <span className="text-mw-orange bg-gradient-to-r from-mw-orange to-mw-ember bg-clip-text text-transparent">
+                transforma espacios
+              </span>
+            </motion.h1>
+          </div>
           
           {/* Supporting Text */}
-          <p className="text-body-lg md:text-body-lg-xl text-mw-stone max-w-2xl mx-auto mb-10 leading-relaxed">
-            Soluciones profesionales de iluminación LED para hogares, negocios y proyectos arquitectónicos en Honduras.
-          </p>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="text-body-lg md:text-body-lg-xl text-mw-stone max-w-3xl mb-12 leading-relaxed"
+          >
+            Soluciones profesionales de iluminación LED para hogares, negocios y proyectos arquitectónicos en Honduras. Calidad, diseño y eficiencia energética.
+          </motion.p>
           
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col sm:flex-row gap-4"
+          >
             <Button
               variant="primary"
               size="lg"
               href="#featured-products"
               asLink
-              className="w-full sm:w-auto"
+              className="group"
             >
-              Ver productos
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <span>Ver productos</span>
+              <svg 
+                className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" 
+                fill="none" 
+                stroke="currentColor" 
+                viewBox="0 0 24 24"
+              >
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </Button>
@@ -61,19 +111,28 @@ export default function Hero() {
               size="lg"
               href="#contacto"
               asLink
-              className="w-full sm:w-auto"
             >
               Solicitar cotización
             </Button>
-          </div>
+          </motion.div>
         </div>
       </div>
       
       {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
-        <div className="flex flex-col items-center animate-bounce">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 1 }}
+        className="absolute bottom-12 left-1/2 transform -translate-x-1/2"
+      >
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="flex flex-col items-center gap-2"
+        >
+          <span className="text-xs text-mw-stone/60 uppercase tracking-wider">Scroll</span>
           <svg
-            className="w-6 h-6 text-mw-stone"
+            className="w-5 h-5 text-mw-stone/60"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -85,8 +144,8 @@ export default function Hero() {
               d="M19 14l-7 7m0 0l-7-7m7 7V3"
             />
           </svg>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   )
 }

@@ -22,17 +22,39 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-space-grotesk);
 }
 
-/* Utility classes for glow effects */
-.glow-orange {
-  box-shadow: 0 0 40px rgba(255, 90, 31, 0.2);
+/* Scroll reveal animation class */
+.animate-in {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Premium utility classes */
+.glow-orange-soft {
+  box-shadow: 0 8px 32px -4px rgba(255, 90, 31, 0.25);
 }
 
 .glow-orange-strong {
-  box-shadow: 0 0 60px rgba(255, 90, 31, 0.3);
+  box-shadow: 0 20px 60px -8px rgba(255, 90, 31, 0.4);
 }
 
 .text-glow-orange {
   text-shadow: 0 0 20px rgba(255, 90, 31, 0.4);
+}
+
+/* Premium card hover effect */
+.premium-card {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px -8px rgba(0, 0, 0, 0.2), 0 8px 24px -4px rgba(0, 0, 0, 0.15);
+}
+
+/* Backdrop blur support */
+.backdrop-blur-premium {
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
 }
 
 /* Reduced motion preferences */
@@ -47,6 +69,12 @@ h1, h2, h3, h4, h5, h6 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .animate-in {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

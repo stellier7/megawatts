@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { siteConfig } from '@/config/site'
+import { motion, AnimatePresence } from 'framer-motion'
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -25,34 +25,47 @@ export default function Header() {
   ]
   
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-mw-charcoal/95 backdrop-blur-sm shadow-lg' : 'bg-transparent'
+    <motion.header
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        isScrolled 
+          ? 'bg-mw-black/80 backdrop-blur-premium shadow-premium' 
+          : 'bg-transparent'
       }`}
     >
-      <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
+      <nav className="container mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="flex items-center justify-between h-20 md:h-24">
           {/* Logo */}
-          <Link href="/" className="flex items-center group">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-mw-orange rounded flex items-center justify-center group-hover:glow-orange transition-all">
-                <span className="text-mw-white font-display font-bold text-lg">M</span>
+          <Link href="/" className="flex items-center group relative z-50">
+            <div className="flex items-center gap-3">
+              {/* Logo mark */}
+              <div className="relative w-10 h-10 md:w-12 md:h-12">
+                <div className="absolute inset-0 bg-mw-orange rounded-2xl group-hover:shadow-glow-orange transition-all duration-300 group-hover:scale-110" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="text-mw-white font-display font-bold text-xl md:text-2xl">M</span>
+                </div>
               </div>
-              <span className="text-mw-white font-display font-semibold text-xl hidden sm:block">
+              
+              {/* Logo text */}
+              <span className="text-mw-white font-display font-semibold text-xl md:text-2xl hidden sm:block group-hover:text-mw-orange transition-colors duration-300">
                 MegaWatts
               </span>
             </div>
           </Link>
           
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-mw-stone hover:text-mw-orange transition-colors font-display text-sm font-medium tracking-wide"
+                className="relative px-5 py-2.5 text-mw-stone hover:text-mw-white transition-colors font-display text-sm font-medium tracking-wide group"
               >
-                {link.label}
+                <span className="relative z-10">{link.label}</span>
+                {/* Hover background */}
+                <span className="absolute inset-0 bg-white/5 rounded-2xl scale-0 group-hover:scale-100 transition-transform duration-300 ease-out-expo" />
               </Link>
             ))}
           </div>
@@ -60,39 +73,58 @@ export default function Header() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden w-10 h-10 flex items-center justify-center text-mw-white hover:text-mw-orange transition-colors"
+            className="md:hidden relative w-12 h-12 flex items-center justify-center text-mw-white hover:text-mw-orange transition-colors duration-300 z-50"
             aria-label="Toggle menu"
           >
-            {isMenuOpen ? (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
+            <div className="relative w-6 h-5">
+              <motion.span
+                animate={isMenuOpen ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}
+                className="absolute left-0 top-0 w-full h-0.5 bg-current transition-all duration-300"
+              />
+              <motion.span
+                animate={isMenuOpen ? { opacity: 0 } : { opacity: 1 }}
+                className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-0.5 bg-current transition-all duration-300"
+              />
+              <motion.span
+                animate={isMenuOpen ? { rotate: -45, y: -8 } : { rotate: 0, y: 0 }}
+                className="absolute left-0 bottom-0 w-full h-0.5 bg-current transition-all duration-300"
+              />
+            </div>
           </button>
         </div>
         
         {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden pb-4">
-            <div className="flex flex-col space-y-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsMenuOpen(false)}
-                  className="text-mw-stone hover:text-mw-orange transition-colors font-display text-base font-medium py-2"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
+        <AnimatePresence>
+          {isMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="md:hidden overflow-hidden"
+            >
+              <div className="py-6 space-y-2">
+                {navLinks.map((link, index) => (
+                  <motion.div
+                    key={link.href}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, delay: index * 0.1 }}
+                  >
+                    <Link
+                      href={link.href}
+                      onClick={() => setIsMenuOpen(false)}
+                      className="block px-5 py-3.5 text-mw-stone hover:text-mw-white hover:bg-white/5 rounded-2xl transition-all duration-300 font-display text-base font-medium"
+                    >
+                      {link.label}
+                    </Link>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
-    </header>
+    </motion.header>
   )
 }
